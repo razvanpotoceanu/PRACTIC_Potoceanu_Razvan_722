@@ -46,4 +46,15 @@ public class RaceService {
                         .collect(Collectors.toList());
     }
 
+//5
+    public int calculateComputedPoints(RennenEreignis e) {
+        return switch (e.getTyp()) {
+            case OVERTAKE -> e.getBasePoints() + 1;
+            case FASTEST_LAP  -> e.getBasePoints() + 2 * (e.getLap() %3) ;
+            case TRACK_LIMITS  -> e.getBasePoints() - 5;
+            case COLLISION -> e.getBasePoints() - 10 - e.getLap();
+            case PIT_STOP ->  e.getBasePoints() + 2;
+        };
+    }
+
 }

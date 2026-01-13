@@ -54,5 +54,12 @@ public class RaceController {
             e.printStackTrace();
         }
 
+        //5
+
+        System.out.println("\nCalculated points for first 5 events:");
+        rList.stream().limit(5).forEach(re -> {
+            System.out.println("Event " + re.getId() + " -> raw=" + re.getBasePoints() +
+                    " -> computed=" + raceService.calculateComputedPoints(re));
+        });
     }
 }
