@@ -35,5 +35,15 @@ public class RaceService {
                 .collect(Collectors.toList());
     }
 
+//    3. Sortieren Sie die Liste der Fahrer wie folgt:
+//     absteigend(descresc) nach skillLevel
+//     bei gleichem skillLevel aufsteigend(Cresc) nach name
+
+    public List<Fahrer> SortierenFahrerSkillName(){
+        return fahrers.stream()
+                .sorted(Comparator.comparing(Fahrer::getSkillLevel).reversed()
+                        .thenComparing(Fahrer::getName))
+                        .collect(Collectors.toList());
+    }
 
 }

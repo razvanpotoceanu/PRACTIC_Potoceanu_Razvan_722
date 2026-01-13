@@ -5,6 +5,8 @@ import org.example.model.RennenEreignis;
 import org.example.model.Strafe;
 import org.example.service.RaceService;
 
+import java.io.File;
+import java.io.PrintWriter;
 import java.util.List;
 import java.util.Scanner;
 
@@ -40,5 +42,17 @@ public class RaceController {
         catch(Exception e){
             System.out.println("Invalid input");
         }
+
+        //task3 si 4(scriere)
+
+        List<Fahrer> sorted = raceService.SortierenFahrerSkillName();
+        raceService.SortierenFahrerSkillName().forEach(System.out::println);
+        try (PrintWriter pw = new PrintWriter(new File("drivers_sorted.txt"))) {
+            sorted.forEach(pw::println);
+            System.out.println("\n[System] drivers_sorted.txt has been generated.");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
     }
 }
