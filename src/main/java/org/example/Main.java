@@ -1,17 +1,24 @@
 package org.example;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import org.example.controller.RaceController;
+import org.example.model.Fahrer;
+import org.example.model.RennenEreignis;
+import org.example.model.Strafe;
+import org.example.repository.GenericRepository;
+import org.example.service.RaceService;
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
-        }
+        GenericRepository<Fahrer> fa = new GenericRepository<>("drivers.json", new TypeReference<>(){});
+        GenericRepository<RennenEreignis> re = new GenericRepository<>("events.json", new TypeReference<>(){});
+        GenericRepository<Strafe> s = new GenericRepository<>("penalties.json", new TypeReference<>(){});
+
+        RaceService service = new RaceService(fa, re, s);
+
+        new RaceController(service).run();
     }
 }
