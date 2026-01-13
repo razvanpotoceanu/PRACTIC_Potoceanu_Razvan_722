@@ -6,6 +6,7 @@ import org.example.model.Strafe;
 import org.example.service.RaceService;
 
 import java.util.List;
+import java.util.Scanner;
 
 public class RaceController {
     private final RaceService raceService;
@@ -27,5 +28,17 @@ public class RaceController {
         System.out.println("Strafes loaded:" + strList.size());
 
         fList.forEach(System.out::println);
+
+
+        //task2: filtrare
+        Scanner sc = new Scanner(System.in);
+        System.out.print("\nInput team: ");
+        try{
+            String team = sc.nextLine();
+            raceService.FilterNachTeamUndStatus(team).forEach(System.out::println);
+        }
+        catch(Exception e){
+            System.out.println("Invalid input");
+        }
     }
 }

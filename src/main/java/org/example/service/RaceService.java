@@ -27,4 +27,13 @@ public class RaceService {
     public List<Strafe> getAllStrafes() {
         return strafes;
     }
+
+//    2. Filtern nach Team und Status
+    public List<Fahrer> FilterNachTeamUndStatus(String t){
+        return fahrers.stream()
+                .filter(f -> Objects.equals(f.getTeam(), t) && f.getStatus() == FahrerStatus.ACTIVE)
+                .collect(Collectors.toList());
+    }
+
+
 }
